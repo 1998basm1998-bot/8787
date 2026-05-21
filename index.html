@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Baby Care - رعاية مستمرة لطفلك</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- الألوان والمتغيرات --- */
+        :root {
+            --primary: #8ecae6;       /* أزرق طفولي */
+            --primary-dark: #219ebc;
+            --secondary: #ffb5a7;     /* وردي/خوخي ناعم */
+            --secondary-dark: #f08080;
+            --text-dark: #2b2d42;
+            --text-light: #6c757d;
+            --glass-bg: rgba(255, 255, 255, 0.45);
+            --glass-border: rgba(255, 255, 255, 0.7);
+            --glass-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            /* خلفية مريحة تعطي طابع النظافة والهدوء */
+            background: linear-gradient(135deg, #e0c3fc 0%, #8ec5fc 100%);
+            background-image: url('https://images.unsplash.com/photo-1519689680058-324335c77eba?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-dark);
+        }
+
+        /* غطاء شفاف فوق الخلفية لزيادة الوضوح */
+        .overlay {
+            position: fixed; top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            z-index: -1;
+        }
+
+        /* --- حاوية التطبيق (شكل الموبايل) --- */
+        .app-container {
+            width: 100%;
+            max-width: 420px;
+            height: 95vh;
+            max-height: 850px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15), inset 0 0 0 6px rgba(255,255,255,0.4);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- البطاقات الزجاجية Glassmorphism --- */
+        .glass-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* --- الأزرار ثلاثية الأبعاد 3D Buttons --- */
+        .btn-3d {
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            width: 100%; padding: 16px;
+            border: none; border-radius: 20px;
+            font-size: 1.1rem; font-weight: 800; color: #fff;
+            cursor: pointer; transition: all 0.15s ease;
+            text-decoration: none; margin-top: 15px;
+        }
+        .btn-blue {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            box-shadow: 0 6px 0 #126b87, 0 10px 15px rgba(0,0,0,0.15);
+        }
+        .btn-blue:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #126b87, 0 4px 6px rgba(0,0,0,0.15);
+        }
+        .btn-pink {
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--secondary-dark) 100%);
+            box-shadow: 0 6px 0 #c25f5f, 0 10px 15px rgba(0,0,0,0.15);
+        }
+        .btn-pink:active {
+            transform: translateY(6px);
+            box-shadow: 0 0px 0 #c25f5f, 0 4px 6px rgba(0,0,0,0.15);
+        }
+
+        /* --- حقول الإدخال --- */
+        .input-group { margin-bottom: 15px; }
+        .input-group label { display: block; margin-bottom: 8px; font-weight: 700; font-size: 0.95rem; }
+        input, select {
+            width: 100%; padding: 15px;
+            border-radius: 16px; border: 2px solid rgba(255,255,255,0.8);
+            background: rgba(255,255,255,0.6);
+            font-size: 1rem; color: var(--text-dark);
+            outline: none; transition: 0.3s;
+        }
+        input:focus, select:focus {
+            background: rgba(255,255,255,0.9);
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 15px rgba(142, 202, 230, 0.5);
+        }
+
+        /* --- الشاشات وإدارتها --- */
+        .screens-wrapper {
+            flex: 1; position: relative; overflow-x: hidden; overflow-y: auto;
+        }
+        .screens-wrapper::-webkit-scrollbar { display: none; }
+        
+        .screen {
+            position: absolute; top: 0; left: 0; width: 100%; min-height: 100%;
+            padding: 25px; padding-bottom: 100px;
+            opacity: 0; transform: translateX(100%);
+            transition: 0.4s ease-in-out; pointer-events: none;
+        }
+        .screen.active {
+            opacity: 1; transform: translateX(0); pointer-events: auto; position: relative;
+        }
+
+        /* --- النصوص والصور --- */
+        h1, h2, h3 { color: var(--primary-dark); margin-bottom: 10px; font-weight: 800; }
+        p { color: var(--text-light); line-height: 1.6; font-size: 0.95rem; font-weight: 500;}
+        .hero-img {
+            width: 100%; height: 200px; object-fit: cover;
+            border-radius: 20px; margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* --- باقات الاشتراك --- */
+        .plan-card {
+            display: flex; align-items: center; justify-content: space-between;
+            padding: 15px; border-radius: 16px;
+            background: rgba(255,255,255,0.5); border: 2px solid transparent;
+            margin-bottom: 12px; cursor: pointer; transition: 0.3s;
+        }
+        .plan-card.selected {
+            background: rgba(255, 255, 255, 0.9);
+            border-color: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(33, 158, 188, 0.2);
+        }
+        .plan-card i { font-size: 24px; color: var(--primary-dark); }
+        .badge {
+            background: #ffd166; color: #2b2d42; font-size: 0.7rem; font-weight: 800;
+            padding: 3px 8px; border-radius: 8px; margin-right: 5px;
+        }
+
+        /* --- التنبيهات الذكية (رسائل الرعاية) --- */
+        .smart-alert {
+            background: linear-gradient(135deg, rgba(255,243,205,0.8), rgba(255,236,181,0.8));
+            border-right: 5px solid #ffb703; padding: 15px; border-radius: 16px;
+            display: flex; align-items: center; gap: 15px; margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(255, 183, 3, 0.15);
+        }
+        .smart-alert.care {
+            background: linear-gradient(135deg, rgba(224,247,250,0.8), rgba(178,235,242,0.8));
+            border-color: #00bcd4;
+        }
+        .smart-alert i { color: #ffb703; font-size: 28px; }
+        .smart-alert.care i { color: #00bcd4; }
+
+        /* --- شريط التتبع (Timeline) --- */
+        .timeline { display: flex; justify-content: space-between; position: relative; margin: 25px 0 15px; }
+        .timeline::before {
+            content: ''; position: absolute; top: 15px; left: 15px; right: 15px;
+            height: 3px; background: rgba(255,255,255,0.9); z-index: -1;
+        }
+        .step {
+            width: 35px; height: 35px; border-radius: 50%;
+            background: white; display: flex; justify-content: center; align-items: center;
+            color: #ccc; font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+        }
+        .step.done { background: var(--primary-dark); color: white; box-shadow: 0 0 15px rgba(33, 158, 188, 0.6); }
+
+        /* --- شريط التنقل السفلي --- */
+        .bottom-nav {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px);
+            display: flex; justify-content: space-around;
+            padding: 15px 10px 25px 10px;
+            border-radius: 0 0 40px 40px; border-top: 1px solid var(--glass-border);
+            z-index: 100; transition: 0.3s; transform: translateY(100%);
+        }
+        .bottom-nav.visible { transform: translateY(0); }
+        .nav-item {
+            display: flex; flex-direction: column; align-items: center;
+            color: var(--text-light); cursor: pointer; transition: 0.3s;
+        }
+        .nav-item i { font-size: 1.4rem; margin-bottom: 5px; }
+        .nav-item span { font-size: 0.75rem; font-weight: 700; }
+        .nav-item.active { color: var(--primary-dark); transform: translateY(-5px); }
+        
+        /* زر واتساب عائم */
+        .fab-whatsapp {
+            position: absolute; bottom: 90px; left: 20px;
+            width: 50px; height: 50px; background: #25D366; color: white;
+            border-radius: 50%; display: flex; justify-content: center; align-items: center;
+            font-size: 24px; box-shadow: 0 6px 0 #128C7E, 0 10px 20px rgba(0,0,0,0.2);
+            cursor: pointer; z-index: 90; transition: 0.1s; text-decoration: none;
+        }
+        .fab-whatsapp:active { transform: translateY(6px); box-shadow: 0 0px 0 #128C7E; }
+    </style>
+</head>
+<body>
+    <div class="overlay"></div>
+
+    <div class="app-container">
+        <div class="screens-wrapper">
+            
+            <div class="screen active" id="welcome-screen">
+                <div style="text-align: center; margin-bottom: 20px;">
+                    <h1 style="font-size: 32px;"><i class="fa-solid fa-baby-carriage"></i> Baby Care</h1>
+                    <p style="font-weight: 700; color: var(--primary-dark);">رعاية مستمرة تكبر مع طفلك</p>
+                </div>
+                
+                <img src="https://images.unsplash.com/photo-1544126592-807ade215a0b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" class="hero-img" alt="طفل سعيد">
+                
+                <div class="glass-card" style="text-align: center;">
+                    <h3 style="margin-bottom: 10px; color: var(--text-dark);">دعينا نحمل عنكِ العبء ✨</h3>
+                    <p>لا تشغلي بالك بنفاد الحفاضات أو التسوق المتكرر. اشتركي مرة واحدة وسنتابع نمو طفلك ونوصل المقاس والعدد المناسب لراحته شهرياً إلى باب بيتك.</p>
+                    <button class="btn-3d btn-pink" onclick="switchScreen('setup-screen')">
+                        ابدئي خطة الرعاية <i class="fa-solid fa-heart"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="screen" id="setup-screen">
+                <div class="glass-card">
+                    <h2>ملف ملاكك الصغير 👼</h2>
+                    <p style="margin-bottom: 20px;">دعي نظامنا الذكي يتعرف على طفلك ليقترح لكِ الباقة الأنسب لنموه.</p>
+                    
+                    <div class="input-group">
+                        <label>اسم الأم / الأب</label>
+                        <input type="text" id="parent-name" placeholder="الاسم الكريم">
+                    </div>
+
+                    <div class="input-group">
+                        <label>اسم الطفل</label>
+                        <input type="text" id="baby-name" placeholder="مثال: يوسف، مريم...">
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px;">
+                        <div class="input-group" style="flex: 1;">
+                            <label>العمر الحالي</label>
+                            <select id="baby-age">
+                                <option value="1">0 - 1 شهر (حديث ولادة)</option>
+                                <option value="3">1 - 3 أشهر</option>
+                                <option value="6">3 - 6 أشهر</option>
+                                <option value="9">6 - 9 أشهر</option>
+                                <option value="12">9 - 12 شهر فأكثر</option>
+                            </select>
+                        </div>
+                        <div class="input-group" style="flex: 1;">
+                            <label>الوزن (اختياري)</label>
+                            <input type="number" placeholder="مثال: 5 كجم">
+                        </div>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label>الماركة المفضلة لكِ</label>
+                        <select id="baby-brand">
+                            <option>بامبرز (Pampers)</option>
+                            <option>هاجيز (Huggies)</option>
+                            <option>فاين بيبي (Fine Baby)</option>
+                        </select>
+                    </div>
+
+                    <button class="btn-3d btn-blue" onclick="analyzeAI()">
+                        اقتراح الباقة الذكية <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="screen" id="plan-screen">
+                <h2 style="text-align: center;">الباقة المثالية لـ <span id="display-name" style="color: var(--secondary-dark);">طفلك</span> 🎁</h2>
+                
+                <div class="smart-alert">
+                    <i class="fa-solid fa-robot"></i>
+                    <div>
+                        <strong style="color: #856404; font-size: 0.95rem;">تحليل النظام الذكي:</strong>
+                        <p style="color: #856404; font-size: 0.85rem; margin-top: 3px;">بناءً على منحنى نمو طفلك، قمنا بتخصيص هذه الباقة لتكفيه طوال الشهر براحة تامة.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="text-align: center;">
+                    <div style="display: flex; justify-content: space-around; align-items: center; margin-bottom: 15px;">
+                        <div>
+                            <p style="font-size: 0.85rem; margin-bottom: 5px;">المقاس المناسب</p>
+                            <h2 id="display-size" style="font-size: 2rem;">M</h2>
+                        </div>
+                        <div style="width: 2px; height: 50px; background: rgba(0,0,0,0.1);"></div>
+                        <div>
+                            <p style="font-size: 0.85rem; margin-bottom: 5px;">العدد الشهري</p>
+                            <h2 style="font-size: 2rem; color: var(--secondary-dark);"><span id="display-qty">240</span></h2>
+                        </div>
+                    </div>
+                    <p style="font-weight: bold; color: var(--primary-dark);">ماركة: <span id="display-brand">بامبرز</span></p>
+                </div>
+
+                <h3 style="margin: 20px 0 10px 0;">اختاري خطة الرعاية (تجديد تلقائي):</h3>
+                
+                <div class="plan-card selected" onclick="selectPlan(this)">
+                    <div>
+                        <h4 style="margin-bottom: 3px;">اشتراك شهري</h4>
+                        <p style="font-size: 0.8rem;">دفع وتجديد كل شهر</p>
+                    </div>
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                
+                <div class="plan-card" onclick="selectPlan(this)">
+                    <div>
+                        <h4 style="margin-bottom: 3px;">اشتراك 3 أشهر <span class="badge">خصم 10%</span></h4>
+                        <p style="font-size: 0.8rem;">راحة بال أطول + توصيل مجاني</p>
+                    </div>
+                    <i class="fa-regular fa-circle"></i>
+                </div>
+
+                <div class="plan-card" onclick="selectPlan(this)">
+                    <div>
+                        <h4 style="margin-bottom: 3px;">اشتراك 6 أشهر <span class="badge">خصم 20%</span></h4>
+                        <p style="font-size: 0.8rem;">شامبو ومناديل هدية مع كل شحنة</p>
+                    </div>
+                    <i class="fa-regular fa-circle"></i>
+                </div>
+
+                <button class="btn-3d btn-pink" onclick="confirmSubscription()">تأكيد والدفع بأمان <i class="fa-solid fa-lock"></i></button>
+            </div>
+
+            <div class="screen" id="dashboard-screen">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 15px;">
+                    <div>
+                        <h2 style="margin:0;">أهلاً بكِ، <span id="dash-parent">أم يوسف</span> 🌸</h2>
+                        <p style="font-size: 0.85rem; color: #4CAF50; font-weight: bold;"><i class="fa-solid fa-circle-check"></i> اشتراكك نشط</p>
+                    </div>
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" width="45" style="opacity: 0.8;">
+                </div>
+                
+                <div class="smart-alert care">
+                    <i class="fa-solid fa-heart-pulse"></i>
+                    <div>
+                        <strong style="color: #00838f; font-size: 0.95rem;">متابعة نمو طفلك ❤️</strong>
+                        <p style="color: #00838f; font-size: 0.85rem; margin-top: 3px;">لاحظنا أن طفلك يقترب من شهره الجديد! في الشحنة القادمة سنقترح عليكِ المقاس الأكبر لضمان حركته وراحته.</p>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 10px;">مؤشر الاستهلاك 📊</h3>
+                    <p style="font-size: 0.85rem; margin-bottom: 8px;">متبقي حوالي 7 أيام على شحنتك القادمة.</p>
+                    <div style="height: 12px; background: rgba(255,255,255,0.7); border-radius: 10px; overflow: hidden; box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);">
+                        <div style="height: 100%; background: linear-gradient(90deg, var(--secondary-dark), var(--primary-dark)); width: 75%; border-radius: 10px;"></div>
+                    </div>
+                </div>
+
+                <div class="glass-card">
+                    <h3 style="font-size: 1.1rem;">شحنة هذا الشهر 📦</h3>
+                    <p style="font-weight: 700; font-size: 0.85rem; color: var(--text-light);">باقة <span id="dash-brand">بامبرز</span> - مقاس <span id="dash-size">M</span></p>
+                    
+                    <div class="timeline">
+                        <div class="step done"><i class="fa-solid fa-box-open"></i></div>
+                        <div class="step done"><i class="fa-solid fa-truck-fast"></i></div>
+                        <div class="step"><i class="fa-solid fa-house-chimney"></i></div>
+                    </div>
+                    <p style="text-align: center; color: var(--primary-dark); font-weight: 800; font-size: 0.9rem; margin-top: -5px; margin-bottom: 15px;">المندوب في الطريق إليكِ</p>
+
+                    <div style="display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.6); padding: 10px; border-radius: 15px;">
+                        <img src="https://images.unsplash.com/photo-1549388604-817d15aa0110?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                        <div style="flex: 1;">
+                            <h4 style="margin-bottom: 2px; font-size: 0.95rem;">أحمد علي</h4>
+                            <p style="font-size: 0.75rem; margin: 0;"><i class="fa-solid fa-star" style="color: gold;"></i> 4.9 | يصل المتوقع 4:00 م</p>
+                        </div>
+                        <a href="#" style="background: #25D366; color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; justify-content: center; align-items: center; text-decoration: none;">
+                            <i class="fa-solid fa-phone"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div style="display: flex; gap: 10px;">
+                    <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem;"><i class="fa-solid fa-pause"></i> إيقاف مؤقت</button>
+                    <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem;"><i class="fa-solid fa-pen-to-square"></i> تعديل الباقة</button>
+                </div>
+            </div>
+
+        </div>
+
+        <a href="#" class="fab-whatsapp" onclick="alert('سيتم تحويلك لخدمة العملاء عبر واتساب 💬')">
+            <i class="fa-brands fa-whatsapp"></i>
+        </a>
+
+        <div class="bottom-nav" id="bottom-nav">
+            <div class="nav-item active" onclick="switchNav(this)">
+                <i class="fa-solid fa-house-chimney"></i>
+                <span>الرئيسية</span>
+            </div>
+            <div class="nav-item" onclick="switchNav(this)">
+                <i class="fa-solid fa-box-open"></i>
+                <span>اشتراكي</span>
+            </div>
+            <div class="nav-item" onclick="switchNav(this)">
+                <i class="fa-solid fa-gift"></i>
+                <span>العروض</span>
+            </div>
+            <div class="nav-item" onclick="switchNav(this)">
+                <i class="fa-solid fa-user"></i>
+                <span>حسابي</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // دالة التنقل بين الشاشات
+        function switchScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(screen => {
+                screen.classList.remove('active');
+            });
+            document.getElementById(screenId).classList.add('active');
+
+            // إظهار الشريط السفلي فقط في لوحة التحكم
+            if(screenId === 'dashboard-screen') {
+                document.getElementById('bottom-nav').classList.add('visible');
+            } else {
+                document.getElementById('bottom-nav').classList.remove('visible');
+            }
+        }
+
+        // دالة محاكاة الذكاء الاصطناعي لحساب المقاس والعدد بناءً على الجدول المطلوب
+        function analyzeAI() {
+            let parentName = document.getElementById('parent-name').value || 'الأم';
+            let babyName = document.getElementById('baby-name').value || 'طفلك';
+            let age = parseInt(document.getElementById('baby-age').value);
+            let brand = document.getElementById('baby-brand').value;
+            
+            let size = 'NB';
+            let qty = 300;
+
+            // تطبيق الخوارزمية حسب الوصف الدقيق الخاص بك
+            if (age === 1) { size = 'NB'; qty = 300; }
+            else if (age === 3) { size = 'S (صغير)'; qty = 270; }
+            else if (age === 6) { size = 'M (وسط)'; qty = 240; }
+            else if (age === 9) { size = 'M/L (وسط/كبير)'; qty = 210; }
+            else if (age === 12) { size = 'L (كبير)'; qty = 180; }
+
+            // طباعة النتائج في شاشة الاقتراح
+            document.getElementById('display-name').innerText = babyName;
+            document.getElementById('display-size').innerText = size;
+            document.getElementById('display-qty').innerText = qty;
+            document.getElementById('display-brand').innerText = brand.split(' ')[0]; // أخذ الكلمة الأولى من الماركة
+
+            // تجهيز بيانات لوحة التحكم
+            document.getElementById('dash-parent').innerText = parentName;
+            document.getElementById('dash-size').innerText = size.split(' ')[0];
+            document.getElementById('dash-brand').innerText = brand.split(' ')[0];
+
+            switchScreen('plan-screen');
+        }
+
+        // دالة تحديد خطة الدفع
+        function selectPlan(element) {
+            document.querySelectorAll('.plan-card').forEach(el => {
+                el.classList.remove('selected');
+                el.querySelector('i').className = 'fa-regular fa-circle';
+            });
+            element.classList.add('selected');
+            element.querySelector('i').className = 'fa-solid fa-circle-check';
+        }
+
+        // دالة الدفع الوهمية والانتقال للوحة التحكم
+        function confirmSubscription() {
+            // يمكن هنا إضافة واجهة دفع لاحقاً
+            switchScreen('dashboard-screen');
+        }
+
+        // تفعيل أزرار القائمة السفلية
+        function switchNav(element) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>

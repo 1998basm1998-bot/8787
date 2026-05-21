@@ -41,6 +41,7 @@
             justify-content: center;
             align-items: center;
             color: var(--text-dark);
+            transition: background 0.4s ease, color 0.4s ease;
         }
 
         /* غطاء شفاف فوق الخلفية لزيادة الوضوح */
@@ -50,6 +51,7 @@
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             z-index: -1;
+            transition: background 0.4s ease;
         }
 
         /* --- حاوية التطبيق (شكل الموبايل) --- */
@@ -68,6 +70,7 @@
             overflow: hidden;
             display: flex;
             flex-direction: column;
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         /* --- البطاقات الزجاجية Glassmorphism --- */
@@ -78,6 +81,7 @@
             padding: 20px;
             margin-bottom: 20px;
             box-shadow: var(--glass-shadow);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
 
         /* --- الأزرار ثلاثية الأبعاد 3D Buttons --- */
@@ -139,8 +143,8 @@
         }
 
         /* --- النصوص والصور --- */
-        h1, h2, h3 { color: var(--primary-dark); margin-bottom: 10px; font-weight: 800; }
-        p { color: var(--text-light); line-height: 1.6; font-size: 0.95rem; font-weight: 500;}
+        h1, h2, h3, h4 { color: var(--primary-dark); margin-bottom: 10px; font-weight: 800; transition: color 0.4s ease; }
+        p { color: var(--text-light); line-height: 1.6; font-size: 0.95rem; font-weight: 500; transition: color 0.4s ease;}
         .hero-img {
             width: 100%; height: 200px; object-fit: cover;
             border-radius: 20px; margin-bottom: 20px;
@@ -171,6 +175,7 @@
             border-right: 5px solid #ffb703; padding: 15px; border-radius: 16px;
             display: flex; align-items: center; gap: 15px; margin-bottom: 20px;
             box-shadow: 0 4px 15px rgba(255, 183, 3, 0.15);
+            transition: background 0.4s ease, border-color 0.4s ease;
         }
         .smart-alert.care {
             background: linear-gradient(135deg, rgba(224,247,250,0.8), rgba(178,235,242,0.8));
@@ -183,12 +188,12 @@
         .timeline { display: flex; justify-content: space-between; position: relative; margin: 25px 0 15px; }
         .timeline::before {
             content: ''; position: absolute; top: 15px; left: 15px; right: 15px;
-            height: 3px; background: rgba(255,255,255,0.9); z-index: -1;
+            height: 3px; background: rgba(255,255,255,0.9); z-index: -1; transition: background 0.4s ease;
         }
         .step {
             width: 35px; height: 35px; border-radius: 50%;
             background: white; display: flex; justify-content: center; align-items: center;
-            color: #ccc; font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            color: #ccc; font-size: 14px; box-shadow: 0 3px 10px rgba(0,0,0,0.1); transition: background 0.4s ease, color 0.4s ease;
         }
         .step.done { background: var(--primary-dark); color: white; box-shadow: 0 0 15px rgba(33, 158, 188, 0.6); }
 
@@ -199,7 +204,7 @@
             display: flex; justify-content: space-around;
             padding: 15px 10px 25px 10px;
             border-radius: 0 0 40px 40px; border-top: 1px solid var(--glass-border);
-            z-index: 100; transition: 0.3s; transform: translateY(100%);
+            z-index: 100; transition: background 0.4s ease, border-color 0.4s ease, transform 0.3s; transform: translateY(100%);
         }
         .bottom-nav.visible { transform: translateY(0); }
         .nav-item {
@@ -219,6 +224,62 @@
             cursor: pointer; z-index: 90; transition: 0.1s; text-decoration: none;
         }
         .fab-whatsapp:active { transform: translateY(6px); box-shadow: 0 0px 0 #128C7E; }
+
+        /* --- مفتاح التبديل للوضع الليلي (Toggle Switch) --- */
+        .theme-switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+        .theme-switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: rgba(0,0,0,0.2); transition: .4s; border-radius: 34px; border: 2px solid rgba(255,255,255,0.8); }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 2px; bottom: 2px; background-color: white; transition: .4s; border-radius: 50%; }
+        input:checked + .slider { background-color: var(--primary-dark); border-color: var(--primary-dark); }
+        input:checked + .slider:before { transform: translateX(24px); }
+
+        /* --- الوضع الليلي (Dark Theme) --- */
+        body.dark-theme {
+            background: linear-gradient(135deg, #161625 0%, #1a1a2e 100%);
+            background-image: none;
+            color: #f1f1f1;
+        }
+        body.dark-theme .app-container {
+            background: rgba(30, 30, 45, 0.5);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.6), inset 0 0 0 4px rgba(255,255,255,0.02);
+        }
+        body.dark-theme .glass-card {
+            background: rgba(40, 40, 55, 0.6);
+            border-color: rgba(255, 255, 255, 0.05);
+        }
+        body.dark-theme .bottom-nav {
+            background: rgba(20, 20, 30, 0.9);
+            border-top-color: rgba(255, 255, 255, 0.05);
+        }
+        body.dark-theme h1, body.dark-theme h2, body.dark-theme h3, body.dark-theme h4 {
+            color: var(--primary);
+        }
+        body.dark-theme p, body.dark-theme span, body.dark-theme label, body.dark-theme strong {
+            color: #a0a0b5;
+        }
+        body.dark-theme strong { color: #d0d0e0; }
+        body.dark-theme input, body.dark-theme select {
+            background: rgba(255,255,255,0.05);
+            color: #fff;
+            border-color: rgba(255,255,255,0.1);
+        }
+        body.dark-theme .plan-card {
+            background: rgba(255,255,255,0.05);
+            border-color: transparent;
+        }
+        body.dark-theme .plan-card.selected {
+            background: rgba(142, 202, 230, 0.1);
+            border-color: var(--primary);
+        }
+        body.dark-theme .smart-alert { background: rgba(255, 183, 3, 0.15); border-color: #ffb703; }
+        body.dark-theme .smart-alert.care { background: rgba(0, 188, 212, 0.15); border-color: #00bcd4; }
+        body.dark-theme .overlay { background: rgba(0, 0, 0, 0.5); }
+        body.dark-theme .step { background: #2b2d42; color: #555; }
+        body.dark-theme .step.done { background: var(--primary-dark); color: white; }
+        body.dark-theme .timeline::before { background: rgba(255,255,255,0.05); }
+        body.dark-theme .nav-item { color: #5a5a75; }
+        body.dark-theme .nav-item.active { color: var(--primary); }
     </style>
 </head>
 <body>
@@ -396,7 +457,105 @@
                 
                 <div style="display: flex; gap: 10px;">
                     <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem;"><i class="fa-solid fa-pause"></i> إيقاف مؤقت</button>
-                    <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem;"><i class="fa-solid fa-pen-to-square"></i> تعديل الباقة</button>
+                    <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem;" onclick="switchScreen('plan-screen')"><i class="fa-solid fa-pen-to-square"></i> تعديل الباقة</button>
+                </div>
+            </div>
+
+            <div class="screen" id="subscription-screen">
+                <h2 style="margin-bottom: 20px;">تفاصيل اشتراكي 📦</h2>
+                <div class="glass-card">
+                    <h3 style="color: var(--primary-dark); margin-bottom: 15px;"><i class="fa-solid fa-star"></i> الباقة الحالية النشطة</h3>
+                    
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+                        <strong>اسم المشترك:</strong> <span id="sub-parent-name">--</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+                        <strong>الطفل:</strong> <span id="sub-baby-name">--</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid var(--glass-border); padding-bottom: 10px;">
+                        <strong>الماركة:</strong> <strong id="sub-brand-name" style="color: var(--primary-dark);">--</strong>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 10px;">
+                        <strong>المقاس:</strong> <strong id="sub-size-name" style="color: var(--primary-dark);">--</strong>
+                    </div>
+                    
+                    <hr style="border: none; border-top: 1px solid var(--glass-border); margin: 15px 0;">
+                    <p style="margin-bottom: 8px;">حالة التجديد: <strong style="color: #4CAF50;">مفعل تلقائياً <i class="fa-solid fa-circle-check"></i></strong></p>
+                    
+                    <div style="display: flex; gap: 10px; margin-top: 20px;">
+                        <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem; margin-top: 0;"><i class="fa-solid fa-pause"></i> إيقاف مؤقت</button>
+                        <button class="btn-3d" style="background: rgba(255,255,255,0.7); color: var(--text-dark); box-shadow: 0 4px 0 rgba(0,0,0,0.1); padding: 12px; font-size: 0.9rem; margin-top: 0;" onclick="switchScreen('plan-screen')"><i class="fa-solid fa-pen-to-square"></i> تعديل</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="screen" id="offers-screen">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                    <h2 style="margin: 0;">العروض والمنتجات 🎁</h2>
+                    <div style="position: relative; background: var(--glass-bg); padding: 10px; border-radius: 50%; box-shadow: var(--glass-shadow); border: 1px solid var(--glass-border);">
+                        <i class="fa-solid fa-cart-shopping" style="color: var(--primary-dark); font-size: 1.2rem;"></i>
+                        <span id="cart-counter" style="position: absolute; top: -5px; right: -5px; background: #ff4757; color: white; border-radius: 50%; width: 20px; height: 20px; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; font-weight: bold; transition: transform 0.3s ease;">0</span>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <div class="glass-card" style="padding: 15px; text-align: center; margin-bottom: 0;">
+                        <img src="https://images.unsplash.com/photo-1596755389378-c31d21fd1273?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" style="width: 100%; height: 80px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 5px;">مناديل أطفال</h4>
+                        <p style="color: var(--primary-dark); font-weight: bold; margin-bottom: 10px;">$5.00</p>
+                        <button class="btn-3d btn-blue" style="padding: 8px; font-size: 0.8rem; margin-top: 0; box-shadow: 0 4px 0 #126b87;" onclick="addToCart()">إضافة <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="glass-card" style="padding: 15px; text-align: center; margin-bottom: 0;">
+                        <img src="https://images.unsplash.com/photo-1629198688000-71f23e745b6e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" style="width: 100%; height: 80px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 5px;">شامبو لطيف</h4>
+                        <p style="color: var(--primary-dark); font-weight: bold; margin-bottom: 10px;">$8.50</p>
+                        <button class="btn-3d btn-blue" style="padding: 8px; font-size: 0.8rem; margin-top: 0; box-shadow: 0 4px 0 #126b87;" onclick="addToCart()">إضافة <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="glass-card" style="padding: 15px; text-align: center; margin-bottom: 0;">
+                        <img src="https://images.unsplash.com/photo-1576085898323-218337e3e43c?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" style="width: 100%; height: 80px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 5px;">كريم مرطب</h4>
+                        <p style="color: var(--primary-dark); font-weight: bold; margin-bottom: 10px;">$6.00</p>
+                        <button class="btn-3d btn-blue" style="padding: 8px; font-size: 0.8rem; margin-top: 0; box-shadow: 0 4px 0 #126b87;" onclick="addToCart()">إضافة <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                    <div class="glass-card" style="padding: 15px; text-align: center; margin-bottom: 0;">
+                        <img src="https://images.unsplash.com/photo-1555252333-9f8e92e65df9?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" style="width: 100%; height: 80px; object-fit: cover; border-radius: 12px; margin-bottom: 10px;">
+                        <h4 style="font-size: 0.9rem; margin-bottom: 5px;">بودرة أطفال</h4>
+                        <p style="color: var(--primary-dark); font-weight: bold; margin-bottom: 10px;">$4.50</p>
+                        <button class="btn-3d btn-blue" style="padding: 8px; font-size: 0.8rem; margin-top: 0; box-shadow: 0 4px 0 #126b87;" onclick="addToCart()">إضافة <i class="fa-solid fa-plus"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="screen" id="account-screen">
+                <h2 style="text-align: center; margin-bottom: 20px;">حسابي 👤</h2>
+                
+                <div class="glass-card" style="text-align: center;">
+                    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135768.png" style="width: 80px; margin-bottom: 15px; opacity: 0.9;">
+                    <h3 id="acc-parent-name" style="margin-bottom: 5px;">اسم الأب/الأم</h3>
+                    <p style="font-size: 0.85rem; font-weight: bold; color: #ffb703;">عضو VIP 🌟</p>
+                    
+                    <div style="display: flex; justify-content: space-around; margin-top: 15px; background: var(--glass-bg); padding: 15px; border-radius: 15px; border: 1px solid var(--glass-border);">
+                        <div>
+                            <p style="font-size: 0.8rem; margin-bottom: 5px;">الطفل</p>
+                            <strong id="acc-baby-name" style="color: var(--primary-dark);">--</strong>
+                        </div>
+                        <div style="width: 1px; background: var(--glass-border);"></div>
+                        <div>
+                            <p style="font-size: 0.8rem; margin-bottom: 5px;">العمر</p>
+                            <strong id="acc-baby-age" style="color: var(--primary-dark);">--</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-card" style="display: flex; justify-content: space-between; align-items: center;">
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <i class="fa-solid fa-moon" style="color: var(--primary-dark); font-size: 1.2rem;"></i>
+                        <h4 style="margin: 0;">الوضع الليلي</h4>
+                    </div>
+                    <label class="theme-switch">
+                        <input type="checkbox" id="theme-toggle" onchange="toggleTheme()">
+                        <span class="slider"></span>
+                    </label>
                 </div>
             </div>
 
@@ -407,19 +566,19 @@
         </a>
 
         <div class="bottom-nav" id="bottom-nav">
-            <div class="nav-item active" onclick="switchNav(this)">
+            <div class="nav-item active" onclick="switchNav(this); switchScreen('dashboard-screen')">
                 <i class="fa-solid fa-house-chimney"></i>
                 <span>الرئيسية</span>
             </div>
-            <div class="nav-item" onclick="switchNav(this)">
+            <div class="nav-item" onclick="switchNav(this); switchScreen('subscription-screen')">
                 <i class="fa-solid fa-box-open"></i>
                 <span>اشتراكي</span>
             </div>
-            <div class="nav-item" onclick="switchNav(this)">
+            <div class="nav-item" onclick="switchNav(this); switchScreen('offers-screen')">
                 <i class="fa-solid fa-gift"></i>
                 <span>العروض</span>
             </div>
-            <div class="nav-item" onclick="switchNav(this)">
+            <div class="nav-item" onclick="switchNav(this); switchScreen('account-screen')">
                 <i class="fa-solid fa-user"></i>
                 <span>حسابي</span>
             </div>
@@ -434,8 +593,9 @@
             });
             document.getElementById(screenId).classList.add('active');
 
-            // إظهار الشريط السفلي فقط في لوحة التحكم
-            if(screenId === 'dashboard-screen') {
+            // إظهار الشريط السفلي في شاشات التطبيق الأساسية
+            const mainScreens = ['dashboard-screen', 'subscription-screen', 'offers-screen', 'account-screen'];
+            if(mainScreens.includes(screenId)) {
                 document.getElementById('bottom-nav').classList.add('visible');
             } else {
                 document.getElementById('bottom-nav').classList.remove('visible');
@@ -446,7 +606,9 @@
         function analyzeAI() {
             let parentName = document.getElementById('parent-name').value || 'الأم';
             let babyName = document.getElementById('baby-name').value || 'طفلك';
-            let age = parseInt(document.getElementById('baby-age').value);
+            let ageSelect = document.getElementById('baby-age');
+            let age = parseInt(ageSelect.value);
+            let ageText = ageSelect.options[ageSelect.selectedIndex].text;
             let brand = document.getElementById('baby-brand').value;
             
             let size = 'NB';
@@ -469,6 +631,17 @@
             document.getElementById('dash-parent').innerText = parentName;
             document.getElementById('dash-size').innerText = size.split(' ')[0];
             document.getElementById('dash-brand').innerText = brand.split(' ')[0];
+
+            // تجهيز بيانات شاشة اشتراكي
+            if(document.getElementById('sub-parent-name')) document.getElementById('sub-parent-name').innerText = parentName;
+            if(document.getElementById('sub-baby-name')) document.getElementById('sub-baby-name').innerText = babyName;
+            if(document.getElementById('sub-brand-name')) document.getElementById('sub-brand-name').innerText = brand.split(' ')[0];
+            if(document.getElementById('sub-size-name')) document.getElementById('sub-size-name').innerText = size.split(' ')[0];
+
+            // تجهيز بيانات شاشة حسابي
+            if(document.getElementById('acc-parent-name')) document.getElementById('acc-parent-name').innerText = parentName;
+            if(document.getElementById('acc-baby-name')) document.getElementById('acc-baby-name').innerText = babyName;
+            if(document.getElementById('acc-baby-age')) document.getElementById('acc-baby-age').innerText = ageText;
 
             switchScreen('plan-screen');
         }
@@ -493,6 +666,25 @@
         function switchNav(element) {
             document.querySelectorAll('.nav-item').forEach(el => el.classList.remove('active'));
             element.classList.add('active');
+        }
+
+        // دالة إضافة منتجات العروض للسلة
+        let cartItems = 0;
+        function addToCart() {
+            cartItems++;
+            let counter = document.getElementById('cart-counter');
+            counter.innerText = cartItems;
+            
+            // تأثير حركي بسيط لتنبيه المستخدم
+            counter.style.transform = 'scale(1.5)';
+            setTimeout(() => {
+                counter.style.transform = 'scale(1)';
+            }, 250);
+        }
+
+        // دالة تبديل الوضع الليلي
+        function toggleTheme() {
+            document.body.classList.toggle('dark-theme');
         }
     </script>
 </body>
